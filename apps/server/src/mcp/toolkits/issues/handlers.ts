@@ -2,6 +2,7 @@ import {
   IssueOperationError,
   isPlainIssueLink,
   PLAIN_ISSUE_LINK_TRACKER,
+  plainIssueLinkSiteName,
   threadIssueKeysEqual,
   type IssueDetail,
   type IssueRef,
@@ -242,7 +243,7 @@ const make = Effect.gen(function* () {
         ref,
         url,
         displayKey: plain.displayKey,
-        title: plain.host,
+        title: plainIssueLinkSiteName(plain.host),
         source: "agent",
       })
       .pipe(Effect.catchCause(linkFailure));
