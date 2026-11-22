@@ -8,7 +8,12 @@ import {
 } from "@t3tools/client-runtime/state/issues";
 import { useAtomValue } from "@effect/atom-react";
 import { useMessages } from "gt-react";
-import type { EnvironmentId, IssueState, ThreadIssueLink } from "@t3tools/contracts";
+import {
+  isPlainIssueLink,
+  type EnvironmentId,
+  type IssueState,
+  type ThreadIssueLink,
+} from "@t3tools/contracts";
 import { Atom } from "effect/reactivity";
 
 import { connectionAtomRuntime } from "../connection/runtime";
@@ -34,9 +39,12 @@ export function useLinkedIssueDetail(
   link: ThreadIssueLink | undefined,
   mountScope?: "sidebar" | "thread-details" | "linked-items" | "sidebar-tooltip",
 ) {
-  const mode = useLinkedIssueReadMode(environmentId, link !== undefined);
+  const isTracked = link !== undefined && !isPlainIssueLink(link);
+  const mode = useLinkedIssueReadMode(environmentId, isTracked);
   return useEnvironmentQueryData(
-    link && mode ? issueEnvironment.linked(environmentId, link, mode, mountScope) : null,
+    link && isTracked && mode
+      ? issueEnvironment.linked(environmentId, link, mode, mountScope)
+      : null,
   );
 }
 
@@ -46,10 +54,11 @@ export function useSidebarLinkedIssueState(
   environmentId: EnvironmentId,
   links: ReadonlyArray<ThreadIssueLink> | undefined,
 ) {
-  const mode = useLinkedIssueReadMode(environmentId, Boolean(links?.length));
+  const trackedLinks = links?.filter((link) => !isPlainIssueLink(link));
+  const mode = useLinkedIssueReadMode(environmentId, Boolean(trackedLinks?.length));
   const aggregate =
-    links?.length && mode
-      ? issueEnvironment.sidebarState(environmentId, links, mode)
+    trackedLinks?.length && mode
+      ? issueEnvironment.sidebarState(environmentId, trackedLinks, mode)
       : emptySidebarIssueState;
   return useAtomValue(aggregate);
 }
