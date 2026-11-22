@@ -685,7 +685,7 @@ export function ThreadLinkBadge({
     >
       <span className={cn("contents font-normal text-xs tabular-nums", toneClassName)}>
         <Icon aria-hidden className="size-3 shrink-0" />
-        <span className={cn("truncate", capText && "max-w-16")}>{text}</span>
+        <span className={cn("truncate", capText && "max-w-24")}>{text}</span>
       </span>
     </SharedTooltipTrigger>
   );
