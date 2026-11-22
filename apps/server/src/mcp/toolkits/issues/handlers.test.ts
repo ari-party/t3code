@@ -538,7 +538,7 @@ describe("issue toolkit handlers", () => {
         expect((yield* Ref.get(harness.links))[0]).toMatchObject({
           url,
           displayKey: "ABC-123",
-          title: "app.plane.so",
+          title: "Plane",
           source: "agent",
         });
 
