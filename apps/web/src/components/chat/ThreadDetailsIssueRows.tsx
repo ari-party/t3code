@@ -1,6 +1,6 @@
 import { useAtomValue } from "@effect/atom-react";
 import type { ScopedThreadRef } from "@t3tools/contracts/environment";
-import { threadIssueKeyOf, type ThreadIssueLink } from "@t3tools/contracts/issue";
+import { isPlainIssueLink, threadIssueKeyOf, type ThreadIssueLink } from "@t3tools/contracts/issue";
 import { formatCount } from "@t3tools/shared/usageFormat";
 import { useGT, useLocale, plural, part } from "gt-react";
 import { MessageSquareIcon } from "lucide-react";
@@ -68,6 +68,7 @@ function LinkedIssueRow({
     onClick: (event: MouseEvent<HTMLElement>) => {
       event.stopPropagation();
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (isPlainIssueLink(link)) return;
       if (!offersIssues) return;
       event.preventDefault();
       useRightPanelStore.getState().openIssue(threadRef, link);
