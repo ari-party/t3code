@@ -8,7 +8,12 @@ import {
 } from "@t3tools/client-runtime/state/issues";
 import { useAtomValue } from "@effect/atom-react";
 import { selectEnvironmentQueryData } from "@t3tools/client-runtime/state/runtime";
-import type { EnvironmentId, IssueState, ThreadIssueLink } from "@t3tools/contracts";
+import {
+  isPlainIssueLink,
+  type EnvironmentId,
+  type IssueState,
+  type ThreadIssueLink,
+} from "@t3tools/contracts";
 import { Atom } from "effect/reactivity";
 
 import { connectionAtomRuntime } from "../connection/runtime";
@@ -38,8 +43,9 @@ export function useLinkedIssueDetail(
     (configs) =>
       link !== undefined && configs.get(environmentId)?.environment.capabilities.issues === true,
   );
+  const isTracked = link !== undefined && !isPlainIssueLink(link);
   return useEnvironmentQuery(
-    link && issuesSupported
+    isTracked && issuesSupported
       ? issueEnvironment.detail({ environmentId, input: linkedIssueRef(link) }, mountScope)
       : null,
   ).data;
@@ -51,16 +57,17 @@ export function useSidebarLinkedIssueState(
   environmentId: EnvironmentId,
   links: ReadonlyArray<ThreadIssueLink> | undefined,
 ) {
+  const trackedLinks = links?.filter((link) => !isPlainIssueLink(link));
   const issuesSupported = useAtomValue(
     environmentPresentations.serverConfigsAtom,
     (configs) =>
-      Boolean(links?.length) &&
+      Boolean(trackedLinks?.length) &&
       configs.get(environmentId)?.environment.capabilities.issues === true,
   );
   const aggregate =
-    links?.length && issuesSupported
+    trackedLinks?.length && issuesSupported
       ? Atom.make((get): IssueState | null => {
-          const states = links.map(
+          const states = trackedLinks.map(
             (link) =>
               selectEnvironmentQueryData(
                 get(
