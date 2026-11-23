@@ -94,6 +94,9 @@
     "./worktreeSetup": "./src/worktreeSetup.ts",
     "./wrapped": "./src/wrapped.ts"
   },
+  "scripts": {
+    "typecheck": "effect-tsgo tsrs --noEmit"
+  },
   "dependencies": {
     "effect": "catalog:"
   },
