@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "typecheck": "effect-tsgo tsrs --noEmit --lib ES2023,ES2024.Promise,ES2024.Collection,ESNext.Disposable,DOM,DOM.Iterable",
     "build:ghostty-wasm": "bash scripts/build-libghostty-wasm.sh",
     "dev": "vp dev",
     "dev:built": "vp build --watch",
