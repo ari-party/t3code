@@ -93,6 +93,9 @@
     "./worktreeMcp": "./src/worktreeMcp.ts",
     "./worktreeSetup": "./src/worktreeSetup.ts"
   },
+  "scripts": {
+    "typecheck": "effect-tsgo tsrs --noEmit"
+  },
   "dependencies": {
     "effect": "catalog:"
   },
