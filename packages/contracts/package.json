@@ -13,6 +13,9 @@
     "./baseSchemas": "./src/baseSchemas.ts",
     "./environmentConnectHttp": "./src/environmentConnectHttp.ts"
   },
+  "scripts": {
+    "typecheck": "effect-tsgo tsrs --noEmit"
+  },
   "dependencies": {
     "effect": "catalog:"
   },
